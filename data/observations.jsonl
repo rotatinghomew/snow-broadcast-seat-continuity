@@ -1,0 +1,24 @@
+{"observed": 0, "source": "rights", "kind": "programme", "record_id": "prog-9", "relates_to": [], "payload": {"public_segments": ["warmup"], "protected_segments": ["jump-1", "jump-2", "jump-3"], "replay_segments": ["jump-1"], "phase": "live"}}
+{"observed": 1, "source": "rights", "kind": "seat", "record_id": "seat-5", "relates_to": ["prog-9"], "payload": {"trade_ref": "B-900", "owner": "viewer-41", "kind": "full", "offline_max": 12}}
+{"observed": 1, "source": "rights", "kind": "seat", "record_id": "seat-independent", "relates_to": ["prog-9"], "payload": {"trade_ref": "C-500", "owner": "viewer-94", "kind": "replay", "offline_max": 0}}
+{"observed": 2, "source": "birch", "kind": "member", "record_id": "b-member", "relates_to": [], "payload": {"sub": "21", "trade_ref": "B-900", "expires": 150}}
+{"observed": 3, "source": "cedar", "kind": "member", "record_id": "c-linked", "relates_to": [], "payload": {"sub": "95", "expires": 180}}
+{"observed": 3, "source": "cedar", "kind": "member", "record_id": "c-unrelated", "relates_to": [], "payload": {"sub": "21", "trade_ref": "C-500", "expires": 180}}
+{"observed": 4, "source": "device", "kind": "possession", "record_id": "proof-l", "relates_to": [], "payload": {"device": "box-l", "viewer_claim": "viewer-41", "expires": 100}}
+{"observed": 4, "source": "device", "kind": "possession", "record_id": "proof-r", "relates_to": [], "payload": {"device": "box-r", "viewer_claim": "viewer-41", "expires": 150}}
+{"observed": 5, "source": "rights", "kind": "permission", "record_id": "live-b", "relates_to": ["prog-9"], "payload": {"merchant": "birch", "zone": "N", "kind": "live", "version": 1, "from": 5, "until": 90}}
+{"observed": 5, "source": "rights", "kind": "permission", "record_id": "live-c", "relates_to": ["prog-9"], "payload": {"merchant": "cedar", "zone": "N", "kind": "live", "version": 1, "from": 5, "until": 90}}
+{"observed": 6, "source": "rights", "kind": "permission", "record_id": "replay-c", "relates_to": ["prog-9"], "payload": {"merchant": "cedar", "zone": "N", "kind": "replay", "version": 1, "from": 6, "until": 180}}
+{"observed": 15, "source": "birch", "kind": "claim", "record_id": "old-claim", "relates_to": ["seat-5", "b-member", "proof-l"], "payload": {"offer_kind": "full", "zone": "N"}}
+{"observed": 18, "source": "birch", "kind": "window", "record_id": "old-window", "relates_to": ["old-claim", "live-b"], "payload": {"lease": "L1", "device": "box-l", "from": 18, "until": 30, "offline_segments": ["jump-1", "jump-2"]}}
+{"observed": 20, "source": "birch", "kind": "delivery", "record_id": "old-part-a", "relates_to": ["old-window"], "payload": {"delivery_ref": "B-seg-1", "segment": "jump-1", "served_at": 20, "state": "served"}}
+{"observed": 21, "source": "clearing", "kind": "charge", "record_id": "ledger-a", "relates_to": ["old-part-a"], "payload": {"delivery_ref": "B-seg-1", "merchant": "birch", "units": 1}}
+{"observed": 22, "source": "birch", "kind": "connectivity", "record_id": "old-offline", "relates_to": ["old-window"], "payload": {"reachable": false}}
+{"observed": 23, "source": "rights", "kind": "transfer-request", "record_id": "switch-a", "relates_to": ["seat-5", "b-member", "c-linked", "proof-r"], "payload": {"owner_confirmed": true, "zone": "N", "purpose": "device-and-merchant"}}
+{"observed": 24, "source": "rights", "kind": "permission", "record_id": "live-c-v2", "relates_to": ["live-c"], "payload": {"merchant": "cedar", "zone": "N", "kind": "live", "version": 2, "from": 24, "until": 90, "allowed_segments": ["jump-3"]}}
+{"observed": 28, "source": "birch", "kind": "delivery", "record_id": "old-part-unknown", "relates_to": ["old-window"], "payload": {"delivery_ref": "B-seg-2", "segment": "jump-2", "state": "unknown"}}
+{"observed": 31, "source": "cedar", "kind": "play-request", "record_id": "play-c", "relates_to": ["seat-5", "switch-a", "proof-r"], "payload": {"kind": "live", "segment": "jump-3", "zone": "N"}}
+{"observed": 33, "source": "birch", "kind": "delivery", "record_id": "old-part-late", "relates_to": ["old-part-unknown"], "payload": {"delivery_ref": "B-seg-2", "segment": "jump-2", "served_at": 27, "state": "served"}}
+{"observed": 34, "source": "birch", "kind": "delivery", "record_id": "old-part-retry", "relates_to": ["old-part-a"], "payload": {"delivery_ref": "B-seg-1", "segment": "jump-1", "served_at": 20, "state": "served"}}
+{"observed": 42, "source": "rights", "kind": "recovery", "record_id": "recover-left", "relates_to": ["seat-5", "old-claim"], "payload": {"viewer": "viewer-41", "missing_device": "box-l", "verified_channel": "seat-owner"}}
+{"observed": 45, "source": "cedar", "kind": "play-request", "record_id": "replay-ask", "relates_to": ["seat-5", "proof-r", "replay-c"], "payload": {"kind": "replay", "segment": "jump-1", "zone": "N"}}
