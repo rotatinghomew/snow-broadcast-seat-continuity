@@ -24,6 +24,28 @@ python3 transcript.py --port 8091
 
 `GET /sources` 返回来件来源。`GET /observations` 返回全部已载入的样本，使用 `source` 可按来件方筛选，`through` 可限定截至哪个观测时刻。直接读文件和读接口使用同一数据格式。
 
+## 本地认证与交付控制端
+
+`control.py` 把来件折叠成带时间旅行能力的业务快照，`gateway.py` 在只读资料之上提供本地查询服务，同样只用 Python 3.11 标准库。时间均为整数秒，时段含起点、不含终点。
+
+```sh
+python3 gateway.py --port 8092
+```
+
+所有接口支持 `at` 参数，按该观测时刻重放状态；省略时使用全部已载入来件。
+
+| 接口 | 视图方 | 说明 |
+| --- | --- | --- |
+| `GET /control?trade_ref=` | 播放器 | 当前控制权、转接状态与等待步骤、恢复原因、可看内容 |
+| `GET /viewable?trade_ref=` | 播放器 | 逐片段的可看判断与拒绝原因 |
+| `GET /decide?merchant=&trade_ref=&kind=&segment=&zone=&device=` | 播放器 | 对一次播放请求的认证裁决（含许可版本、等待截止） |
+| `GET /receipts?merchant=` | 转播商 | 仅本商户的交付回执及授权核验结果 |
+| `GET /settlement` | 结算方 | 可计费/待确认/无效回执、重复补报、已匹配与待结算条目 |
+| `GET /overlaps`、`GET /omissions` | 版权方 | 重叠交付核对、已获准但缺送达回执的遗漏片段 |
+| `GET /claims`、`GET /transfers` | 版权方 | 认领与转接的核验结论（含拒绝原因） |
+
+关键规则：会员身份只在本商户有效，相同会员编号或同机旧登录不合并独立购买记录；转接经本人确认后，新端须等旧端显式停止或离线窗口（`min(租约截止, 离线时刻+offline_max)`）到期才能接续；离线播放不得超出已获准短窗口；许可按播放时点的现行版本取值，已正确交付的旧片段保留结算依据；恢复期间旧设备冻结受保护交付；同一 `delivery_ref` 的补报幂等，迟到确认按实际交付时点核验。
+
 ```sh
 python3 -m unittest -v
 ```
